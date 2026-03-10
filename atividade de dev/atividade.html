@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área 31☢️ </title>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+        :root {
+ 
+            --midnight: #122C4F;
+            --pearl: #FBF9E4;
+            --ocean: #5B88B2;
+            --noir: #000000;
+            
+
+            --sky-blue: #99BFD5;
+            --sand: #ECCCA6;
+            --salmon: #F7A088;
+            --deep-ocean: #27456C;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: var(--midnight);
+            background-image: linear-gradient(135deg, #071521 0%, var(--midnight) 50%, #446F90 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--pearl);
+            overflow: hidden;
+        }
+
+    
+        .auth-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .input-group { position: relative; margin-bottom: 20px; }
+        
+        input {
+            width: 100%;
+            padding: 14px 45px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--pearl);
+            outline: none;
+        }
+
+        .material-icons.input-icon {
+            position: absolute;
+            left: 15px;
+            top: 13px;
+            color: var(--ocean);
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(45deg, var(--deep-ocean), var(--ocean));
+            border: none;
+            border-radius: 12px;
+            color: var(--pearl);
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+
+        #portal-container {
+            display: none; 
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar {
+            width: 80px;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-item {
+            margin-bottom: 30px;
+            cursor: pointer;
+            color: var(--ocean);
+            transition: 0.3s;
+        }
+
+        .nav-item.active { color: var(--pearl); transform: scale(1.2); }
+
+        .content-area {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        
+        .notif-banner {
+            background: var(--salmon);
+            color: var(--midnight);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+            animation: slideIn 0.5s ease;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 25px;
+            border-left: 6px solid var(--sky-blue);
+            margin-bottom: 20px;
+        }
+
+        .hidden { display: none !important; }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-box" class="auth-card">
+        <img src="logo.jpeg" alt="Logo" style="width: 100px; border-radius: 50%; margin-bottom: 20px; background: white; padding: 5px;">
+        
+        <div id="login-form">
+            <h2 style="font-weight: 300;">Área 31 // Login</h2>
+            <div class="input-group">
+                <span class="material-icons input-icon">badge</span>
+                <input type="text" id="user" placeholder="Matrícula">
+            </div>
+            <div class="input-group">
+                <span class="material-icons input-icon">lock</span>
+                <input type="password" id="pass" placeholder="Senha">
+            </div>
+            <button class="btn-main" onclick="entrarNoPortal()">Entrar</button>
+            <p style="font-size: 0.8rem; margin-top: 15px;">Novo aqui? <a href="#" onclick="toggleAuth()" style="color: var(--ocean);">Cadastrar</a></p>
+        </div>
+
+        <div id="register-form" class="hidden">
+            <h2 style="font-weight: 300;">Área 31 // Cadastro</h2>
+            <div class="input-group">
+                <span class="material-icons input-icon">person_add</span>
+                <input type="text" id="new-user" placeholder="Nova Matrícula">
+            </div>
+            <div class="input-group">
+                <span class="material-icons input-icon">vpn_key</span>
+                <input type="password" id="new-pass" placeholder="Criar Senha">
+            </div>
+            <button class="btn-main" onclick="cadastrarUsuario()">Finalizar</button>
+            <p style="font-size: 0.8rem; margin-top: 15px;"><a href="#" onclick="toggleAuth()" style="color: var(--ocean);">Voltar ao Login</a></p>
+        </div>
+    </div>
+
+    <div id="portal-container">
+        <div style="display: flex; height: 100%;">
+            <nav class="sidebar">
+                <img src="logo.jpeg" width="45" style="border-radius: 50%; margin-bottom: 40px;">
+                <div class="nav-item active" onclick="switchTab('home', this)"><span class="material-icons">home</span></div>
+                <div class="nav-item" onclick="switchTab('tasks', this)"><span class="material-icons">assignment</span></div>
+                <div class="nav-item" onclick="switchTab('profs', this)"><span class="material-icons">groups</span></div>
+                <div class="nav-item" style="margin-top: auto;" onclick="location.reload()"><span class="material-icons">logout</span></div>
+            </nav>
+
+            <main class="content-area">
+                <div class="notif-banner">
+                    <span class="material-icons" style="margin-right: 12px;">notifications_active</span>
+                    Fique atento: Matematica a qualquer momento
+                </div>
+
+                <div id="home" class="tab-content">
+                    <h1>Bem-vindo(a), <span id="display-name">Ana Vitoria</span></h1>
+                    <div class="card">
+                        <p><strong>Curso:</strong> Tecnico em Informatica</p>
+                        <p><strong>Local:</strong> Campus Itapecuru - Área 31</p>
+                    </div>
+                </div>
+
+                <div id="tasks" class="tab-content hidden">
+                    <h2>Atividades Próximas</h2>
+                    <div class="card" style="border-color: var(--salmon);">
+                        <h3>Trabalho de Fatima </h3>
+                        <p>Entrega: Sexta-feira </p>
+                    </div>
+                    <div class="card">
+                        <h3>Dev</h3>
+                        <p>Atividade.</p>
+                    </div>
+                </div>
+
+                <div id="profs" class="tab-content hidden">
+                    <h2>Professores no Campus</h2>
+                    <div class="card" style="border-color: var(--sand);">
+                        <p>🟢 Prof. Ricardo </p>
+                        <p>🟢 Georgiana</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        // Troca entre Login e Cadastro
+        function toggleAuth() {
+            document.getElementById('login-form').classList.toggle('hidden');
+            document.getElementById('register-form').classList.toggle('hidden');
+        }
+
+      
+        function cadastrarUsuario() {
+            const u = document.getElementById('new-user').value;
+            const p = document.getElementById('new-pass').value;
+            if(u && p) {
+                localStorage.setItem('user_' + u, p);
+                alert("Cadastrado com sucesso!");
+                toggleAuth();
+            }
+        }
+
+        // Função para Entrar
+        function entrarNoPortal() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+            
+            // Verifica no localStorage ou usa o padrão
+            const savedPass = localStorage.getItem('user_' + u);
+
+            if ((u === "ana" && p === "123") || (savedPass && savedPass === p)) {
+                // Remove a tela de login
+                document.getElementById('auth-box').style.display = 'none';
+                // Muda o display do body para o portal ocupar tudo
+                document.body.style.display = 'block';
+                // Mostra o portal
+                document.getElementById('portal-container').style.display = 'block';
+                document.getElementById('display-name').textContent = u;
+            } else {
+                alert("Dados incorretos!");
+            }
+        }
+
+  
+        function switchTab(tabId, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.add('hidden'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.remove('hidden');
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>
